@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة صالة الألعاب</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar collapsed" id="sidebar">
+            <div class="sidebar-header">
+                <h2>لوحة التحكم 🎮</h2>
+            </div>
+            <nav class="sidebar-nav" id="sidebar-nav">
+                <button class="nav-btn active" onclick="setCategory('all')" id="nav-all">
+                    <span class="icon">🏠</span>
+                    <span>جميع الأجهزة</span>
+                </button>
+                <button class="nav-btn" onclick="setCategory('PC')" id="nav-PC">
+                    <span class="icon">💻</span>
+                    <span>قسم الحاسبات</span>
+                </button>
+                <button class="nav-btn" onclick="setCategory('PS5')" id="nav-PS5">
+                    <span class="icon">🎮</span>
+                    <span>قسم البلايستيشن</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="nav-btn collapse-btn" onclick="toggleSidebarNav()" title="إخفاء اللوحة">
+                    <span class="icon">◀</span>
+                    <span>إخفاء اللوحة</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header class="top-header" style="justify-content: space-between;">
+                <div style="display: flex; align-items: center; gap: 1.5rem;">
+                    <button class="menu-btn" onclick="toggleSidebarNav()" title="إخفاء / إظهار اللوحة">☰</button>
+                    <h1 id="page-title">إدارة الصالة - جميع الأجهزة</h1>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <button class="theme-btn" onclick="toggleTheme()" title="تبديل المظهر">
+                        <span id="theme-icon">☀️</span>
+                    </button>
+                    <button class="primary-btn" style="width: auto; margin-top: 0; padding: 0.8rem 1.5rem;" onclick="openAddDeviceModal()">+ إضافة جهاز</button>
+                </div>
+            </header>
+            
+            <main>
+                <div id="devices-container" class="cards-grid">
+                    <!-- Devices will be injected here via JS -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal for starting session -->
+    <div id="session-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-device-name">بدء جلسة</h2>
+            
+            <div class="form-group">
+                <label>نوع الجلسة:</label>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="sessionType" value="fixed" checked onchange="toggleDurationInput()"> وقت محدد
+                    </label>
+                    <label>
+                        <input type="radio" name="sessionType" value="open" onchange="toggleDurationInput()"> مفتوحة
+                    </label>
+                </div>
+            </div>
+            
+            <div class="form-group" id="duration-group">
+                <label for="duration">المدة (بالدقائق):</label>
+                <input type="number" id="duration" class="modern-input" min="1" value="60">
+            </div>
+            
+            <button class="primary-btn" onclick="submitSession()">بدء الجلسة</button>
+        </div>
+    </div>
+
+    <!-- Modal for Adding Device -->
+    <div id="add-device-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAddDeviceModal()">&times;</span>
+            <h2>➕ إضافة جهاز جديد</h2>
+            
+            <div class="form-group">
+                <label>نوع الجهاز:</label>
+                <div class="radio-group device-type-selector">
+                    <label class="type-option" id="opt-pc">
+                        <input type="radio" name="newDeviceType" value="PC" checked onchange="suggestDeviceName()">
+                        <span class="type-icon">💻</span>
+                        <span>حاسبة (PC)</span>
+                    </label>
+                    <label class="type-option" id="opt-ps">
+                        <input type="radio" name="newDeviceType" value="PS5" onchange="suggestDeviceName()">
+                        <span class="type-icon">🎮</span>
+                        <span>بلايستيشن (PS)</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="new-device-name">اسم الجهاز:</label>
+                <input type="text" id="new-device-name" class="modern-input" placeholder="مثال: PC-4 أو PS-3">
+            </div>
+            
+            <button class="primary-btn" onclick="submitNewDevice()">✅ إضافة الجهاز</button>
+        </div>
+    </div>
+
+    <!-- Hidden audio element for beep alerts -->
+    <audio id="beep-audio" preload="auto">
+        <source src="audio/beep.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="app.js"></script>
+</body>
+</html>
